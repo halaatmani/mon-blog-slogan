@@ -16,8 +16,63 @@ export const en = {
     subtitle: "All your needs.",
     description:
       "We've brought marketing, design and development under one roof for one reason: to deliver the results your business deserves.",
-    cta: "Explore our services",
+    cta: "Start the conversation",
     trustedBy: "Trusted by 100+ forward-thinking companies",
+  },
+
+  // Feature Cards
+  features: {
+    marketing: {
+      title: "Strategy & Digital Marketing",
+      description:
+        "We transform data into strategies and clicks into customers through content creation, advertising and social media management.",
+    },
+    development: {
+      title: "Web & Mobile Development",
+      description:
+        "We create fast, secure and intuitive digital experiences that provide smooth navigation and maximize your conversions.",
+    },
+    branding: {
+      title: "Branding & Visual Identity",
+      description:
+        "In a saturated market, a strong brand is a competitive advantage. We build a memorable identity that inspires trust, communicates your values and sets you apart.",
+    },
+    learnMore: "Learn more",
+  },
+
+  // Logos Carousel
+  logos: {
+    title: "They trust us",
+    description: "We are proud to collaborate with leading companies across various sectors. Their success is also ours.",
+    stats: {
+      clients: "Satisfied clients",
+      projects: "Projects delivered",
+      rating: "Average rating",
+      response: "Response time",
+    },
+  },
+
+  // Comparison Table
+  comparison: {
+    title: "Why choose The Slogan Hub?",
+    description:
+      "Compare different creative approaches and discover why The Slogan Hub is the optimal solution for your needs.",
+    headers: ["Speed", "Quality", "Flexibility", "Expertise", "Scale"],
+    categories: {
+      theSloganHub: "The Slogan Hub",
+      theSloganHubDesc:
+        "Work with the best French creative talents, recruited from the best brands and agencies.",
+      internalTeam: "Internal Team",
+      internalTeamDesc:
+        "Internal teams don't always have the skills or bandwidth to handle every need.",
+      agencies: "Marketing Agencies",
+      agenciesDesc: "Working with large agencies can be slow, expensive and lacks flexibility.",
+      freelancers: "Freelancers",
+      freelancersDesc: "May lack reliability and be difficult to scale, leading to uneven quality.",
+      aiTools: "AI Tools",
+      aiToolsDesc: "Work for simple and repetitive tasks, but with limited improvements.",
+    },
+    cta: "Start the conversation",
   },
 
   // Services Page
@@ -87,77 +142,6 @@ export const en = {
       description:
         "Every project is a partnership and a unique story. Dive into our case studies to see exactly how we turn challenges into measurable success.",
     },
-    stories: {
-      agriEdge: {
-        client: "AgriEdge",
-        industry: "AgriTech",
-        result: "+45% B2B demo requests in 6 months",
-        challenge: "Slow lead generation dependent on expensive traditional methods",
-        solution: "Complete website redesign, SEO strategy and targeted advertising campaigns",
-        results: [
-          { metric: "Conversion rate", value: "+45%" },
-          { metric: "Cost per lead", value: "-30%" },
-          { metric: "Organic traffic", value: "+50%" },
-        ],
-        testimonial:
-          "The Slogan Hub team didn't just deliver a website, they understood our business and built a real lead generation machine. Their integrated approach changed everything.",
-        author: "Marie Dubois, CEO AgriEdge",
-        detailedDescription:
-          "AgriEdge, France's leading AgriTech company, faced a major challenge: generating qualified B2B leads in a highly technical sector. Their outdated website and fragmented marketing strategy were limiting their growth. Our team developed a holistic approach combining UX/UI redesign, technical SEO optimization, and targeted content campaigns on LinkedIn and Google Ads. Within 6 months, AgriEdge not only reached their goals but exceeded them with a 45% increase in qualified demo requests.",
-        keyMetrics: [
-          { label: "Organic traffic increase", value: "+150%", period: "6 months" },
-          { label: "Customer acquisition cost reduction", value: "-35%", period: "3 months" },
-          { label: "Conversion rate improvement", value: "+45%", period: "4 months" },
-          { label: "Sales pipeline growth", value: "+200%", period: "6 months" },
-        ],
-      },
-      pbxcom: {
-        client: "PBXCOM",
-        industry: "Telecommunications",
-        result: "Brand identity redesign and 60% awareness increase",
-        challenge: "Brand repositioning and visual identity modernization",
-        solution: "Visual identity creation, e-commerce development and content strategy",
-        results: [
-          { metric: "Brand awareness", value: "+60%" },
-          { metric: "Social engagement", value: "+200%" },
-          { metric: "Qualified leads", value: "+80%" },
-        ],
-        testimonial:
-          "An exceptional collaboration that allowed us to become the market leader. The Slogan Hub captured the essence of our brand perfectly.",
-        author: "Pierre Martin, Founder PBXCOM",
-        detailedDescription:
-          "PBXCOM, a specialist in enterprise telecommunications solutions, needed a complete identity overhaul to stand out in a competitive market. The company suffered from an aging image and scattered communication. Our intervention included creating a modern visual identity, developing a custom e-commerce platform, and deploying an omnichannel content strategy. The result: PBXCOM became the undisputed reference in their sector.",
-        keyMetrics: [
-          { label: "Brand awareness increase", value: "+60%", period: "8 months" },
-          { label: "Social engagement growth", value: "+200%", period: "6 months" },
-          { label: "Qualified leads improvement", value: "+80%", period: "9 months" },
-          { label: "Revenue increase", value: "+40%", period: "12 months" },
-        ],
-      },
-      globalSafety: {
-        client: "Global Safety Consulting",
-        industry: "Consulting",
-        result: "Digital launch and first clients acquired in 3 months",
-        challenge: "Launching a new company with zero digital presence",
-        solution: "Complete identity creation, website and digital launch strategy",
-        results: [
-          { metric: "First clients", value: "3 months" },
-          { metric: "Monthly traffic", value: "+500%" },
-          { metric: "Conversion rate", value: "12%" },
-        ],
-        testimonial:
-          "The Slogan Hub transformed our vision into reality. In 3 months, we had a strong digital presence and our first clients. Incredible!",
-        author: "Dr. Sophie Laurent, Director Global Safety Consulting",
-        detailedDescription:
-          "Global Safety Consulting started from scratch: no website, no visual identity, no digital strategy. The challenge was to create a credible and professional presence in the demanding industrial safety consulting sector. In 90 days, we designed and deployed a complete brand identity, developed a conversion-optimized website, and launched a targeted content strategy. The result exceeded all expectations with the acquisition of first clients by the third month.",
-        keyMetrics: [
-          { label: "Launch timeline", value: "90 days", period: "record" },
-          { label: "First clients acquired", value: "3 months", period: "after launch" },
-          { label: "Website conversion rate", value: "12%", period: "from month 1" },
-          { label: "Monthly traffic growth", value: "+500%", period: "6 months" },
-        ],
-      },
-    },
     cta: {
       title: "Ready to write your success story?",
       description: "Join our satisfied clients and transform your business today.",
@@ -175,22 +159,20 @@ export const en = {
     latest: {
       title: "Our Latest Insights.",
     },
+    categories: {
+      all: "All articles",
+      marketing: "Digital Marketing",
+      design: "Design & UX",
+      development: "Development",
+      trends: "Trends",
+      ai: "Artificial Intelligence",
+    },
     newsletter: {
       title: "Get our best strategies delivered to your inbox.",
       description:
         "No spam. Just high-level analysis and actionable advice once a month to help you stay ahead of the competition. Join our private strategy newsletter.",
       placeholder: "Your Email Address",
       subscribe: "Subscribe",
-    },
-    categories: {
-      title: "Explore by topic.",
-      items: [
-        "Digital Strategy & Marketing",
-        "Web & Mobile Development",
-        "Branding & Visual Identity",
-        "Artificial Intelligence & Innovation",
-        "Client Case Studies",
-      ],
     },
   },
 
@@ -200,6 +182,11 @@ export const en = {
       title: "We're not just another agency. We're your new growth team.",
       description:
         "The Slogan Hub was founded on a simple conviction: marketing and technology should never be separate. We built our agency on this principle to eliminate friction and create what truly matters: consistent, measurable growth for our partners.",
+      imageAlt: "Our team",
+    },
+    stats: {
+      projects: "Projects completed",
+      experience: "Years of experience",
     },
     mission: {
       title: "Our Mission: To Bring Your Brand to Life.",
@@ -235,6 +222,16 @@ export const en = {
     },
     team: {
       title: "The Faces Behind Your Results.",
+      roles: {
+        ceo: "CEO & Founder",
+        creative: "Creative Director",
+        developer: "Lead Developer",
+      },
+      descriptions: {
+        marie: "After 10 years of seeing brilliant strategies fail due to poor technical execution, I founded The Slogan Hub with one idea in mind: build the agency I would have dreamed of hiring.",
+        thomas: "Design and branding expert with over 12 years of experience in the biggest agencies.",
+        sophie: "Full-stack developer passionate about modern technologies and performance.",
+      },
     },
     cta: {
       title: "Ready to build more than a vendor relationship?",
@@ -244,57 +241,40 @@ export const en = {
     },
   },
 
-  // Feature Cards
-  features: {
-    marketing: {
-      title: "Strategy & Digital Marketing",
-      description:
-        "We transform data into strategies and clicks into customers through content creation, advertising and social media management.",
+  // Resources Page
+  resources: {
+    hero: {
+      title: "Free Resources",
+      description: "Guides, templates, webinars and case studies to boost your digital growth",
     },
-    development: {
-      title: "Web & Mobile Development",
-      description:
-        "We create fast, secure and intuitive digital experiences that provide smooth navigation and maximize your conversions.",
-    },
-    branding: {
-      title: "Branding & Visual Identity",
-      description:
-        "In a saturated market, a strong brand is a competitive advantage. We build a memorable identity that inspires trust, communicates your values and sets you apart.",
-    },
-    learnMore: "Learn more",
-  },
-
-  // Logos Carousel
-  logos: {
-    title: "They trust us",
-    description: "More than 100+ leading companies have chosen us to transform their digital presence",
-    stats: {
-      clients: "Satisfied clients",
-      projects: "Projects delivered",
-      rating: "Average rating",
-      response: "Response time",
-    },
-  },
-
-  // Comparison Table
-  comparison: {
-    title: "Why choose The Slogan Hub?",
-    description:
-      "Compare different creative approaches and discover why The Slogan Hub is the optimal solution for your needs.",
     categories: {
-      theSloganHub: "The Slogan Hub",
-      theSloganHubDesc: "Work with the best French creative talents, recruited from the best brands and agencies.",
-      internalTeam: "Internal Team",
-      internalTeamDesc: "Internal teams don't always have the skills or bandwidth to handle every need.",
-      agencies: "Marketing Agencies",
-      agenciesDesc: "Working with large agencies can be slow, expensive and lacks flexibility.",
-      freelancers: "Freelancers",
-      freelancersDesc: "May lack reliability and be difficult to scale, leading to uneven quality.",
-      aiTools: "AI Tools",
-      aiToolsDesc: "Work for simple and repetitive tasks, but with limited improvements.",
+      all: "All resources",
+      guides: "Guides",
+      templates: "Templates",
+      webinars: "Webinars",
+      caseStudies: "Case Studies",
     },
-    headers: ["Speed", "Quality", "Flexibility", "Expertise", "Scale"],
-    cta: "Discover our services",
+    download: "Download",
+    downloads: "downloads",
+    newsletter: {
+      title: "Get our latest resources delivered directly to your inbox",
+      description: "Subscribe to our newsletter to never miss any digital growth opportunity.",
+      subscribe: "Subscribe",
+    },
+  },
+
+  // Common elements
+  common: {
+    readMore: "Read more",
+    learnMore: "Learn more",
+    getStarted: "Get started",
+    contactUs: "Contact us",
+    bookCall: "Book a call",
+    subscribe: "Subscribe",
+    download: "Download",
+    readArticle: "Read article",
+    seeMore: "See more",
+    startProject: "Start my project",
   },
 
   // Footer

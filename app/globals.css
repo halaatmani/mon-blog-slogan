@@ -162,6 +162,43 @@
     font-family: 'Nohemi', system-ui, sans-serif;
   }
 }
+
+/* Fixes pour empêcher le défilement horizontal */
+html {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+  max-width: 100vw;
+  margin: 0;
+  padding: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Fix spécifique pour les animations de carousel */
+.animate-scroll, .animate-scroll-reverse {
+  will-change: transform;
+}
+
+section {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+div, main, header, footer {
+  max-width: 100%;
+}
+
+/* Empêcher tout débordement sur les containers Tailwind max-w */
+.max-w-7xl, .max-w-6xl, .max-w-5xl, .max-w-4xl, .max-w-3xl {
+  overflow-x: hidden;
+}
+
 /* Animation pour le carrousel de logos */
 @keyframes scroll-logos {
   0% {

@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import Image from "next/image"
 import {
   Navbar,
   NavBody,
@@ -12,7 +13,7 @@ import {
   NavbarLogo,
   NavbarButton,
 } from "../../components/NavBar"
-import Footer from "../../components/footer" // Fixed footer import to use correct case-sensitive path
+import Footer from "../../components/footer"
 import { useTranslation } from "../../hooks/useTranslation"
 
 export default function SuccessStoriesPage() {
@@ -31,7 +32,7 @@ export default function SuccessStoriesPage() {
     {
       client: "AgriEdge",
       industry: "AgriTech",
-      image: "/placeholder.svg?height=320&width=480&text=AgriEdge+Office",
+      image: "/modern-office-team.png",
       result: "+45% de demandes de démo B2B en 6 mois",
       challenge: "Génération de leads lente et dépendante de méthodes traditionnelles coûteuses",
       solution: "Refonte complète du site web, stratégie SEO et campagnes publicitaires ciblées",
@@ -55,7 +56,7 @@ export default function SuccessStoriesPage() {
     {
       client: "PBXCOM",
       industry: "Télécommunications",
-      image: "/placeholder.svg?height=320&width=480&text=PBXCOM+Team",
+      image: "/creative-director-man.png",
       result: "Refonte de l'identité et augmentation de la notoriété de 60%",
       challenge: "Repositionnement de marque et modernisation de l'identité visuelle",
       solution: "Création d'identité visuelle, développement e-commerce et stratégie de contenu",
@@ -79,7 +80,7 @@ export default function SuccessStoriesPage() {
     {
       client: "Global Safety Consulting",
       industry: "Conseil",
-      image: "/placeholder.svg?height=320&width=480&text=Global+Safety+Office",
+      image: "/female-developer.png",
       result: "Lancement digital et acquisition des premiers clients en 3 mois",
       challenge: "Lancement d'une nouvelle entreprise avec zéro présence digitale",
       solution: "Création complète de l'identité, site web et stratégie de lancement digital",
@@ -110,8 +111,7 @@ export default function SuccessStoriesPage() {
           <NavbarLogo />
           <NavItems items={navItems} onItemClick={() => {}} />
           <div className="flex items-center space-x-4">
-            <NavbarButton variant="secondary">Se connecter</NavbarButton>
-            <NavbarButton variant="primary">Prendre un rendez-vous</NavbarButton>
+            <NavbarButton variant="primary">{t("nav.bookCall")}</NavbarButton>
           </div>
         </NavBody>
 
@@ -126,12 +126,17 @@ export default function SuccessStoriesPage() {
               <a
                 key={index}
                 href={item.link}
-                className="block w-full px-4 py-3 text-gray-300 hover:text-white text-base font-medium font-nohemi transition-colors hover:bg-white/10 rounded-2xl text-center"
+                className="block w-full px-4 py-3 text-gray-300 hover:text-white text-base font-medium transition-colors hover:bg-white/10 rounded-2xl text-center"
                 onClick={() => setIsMenuOpen(false)}
               >
                 {item.name}
               </a>
             ))}
+            <div className="w-full pt-4 space-y-3 border-t border-white/20">
+              <NavbarButton variant="primary" className="w-full font-bold" onClick={() => setIsMenuOpen(false)}>
+                {t("nav.bookCall")}
+              </NavbarButton>
+            </div>
           </MobileNavMenu>
         </MobileNav>
       </Navbar>
@@ -139,7 +144,7 @@ export default function SuccessStoriesPage() {
       {/* Hero Section */}
       <section className="pt-32 pb-16 px-6 lg:px-12">
         <div className="max-w-7xl mx-auto text-center">
-          <h1 className="text-4xl md:text-6xl font-nohemi font-black text-white mb-6 leading-tight">
+          <h1 className="text-4xl md:text-6xl font-black text-white mb-6 leading-tight">
             {t("successStories.hero.title").includes("mots") ? (
               <>
                 Ce ne sont pas que des <span className="text-[#4A9B8E]">mots</span>.
@@ -154,7 +159,7 @@ export default function SuccessStoriesPage() {
               </>
             )}
           </h1>
-          <p className="text-xl text-gray-300 max-w-4xl mx-auto font-nohemi leading-relaxed">
+          <p className="text-xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
             {t("successStories.hero.description")}
           </p>
         </div>
@@ -163,7 +168,7 @@ export default function SuccessStoriesPage() {
       {/* Gallery Section */}
       <section className="pb-16 px-6 lg:px-12">
         <div className="max-w-7xl mx-auto text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-nohemi font-bold text-white mb-6">
+          <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">
             {t("successStories.gallery.title").includes("histoires") ? (
               <>
                 Nos histoires de <span className="text-[#4A9B8E]">croissance</span>.
@@ -174,7 +179,7 @@ export default function SuccessStoriesPage() {
               </>
             )}
           </h2>
-          <p className="text-xl text-gray-300 max-w-4xl mx-auto font-nohemi">
+          <p className="text-xl text-gray-300 max-w-4xl mx-auto">
             {t("successStories.gallery.description")}
           </p>
         </div>
@@ -189,49 +194,53 @@ export default function SuccessStoriesPage() {
               className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ${index % 2 === 1 ? "lg:grid-flow-col-dense" : ""}`}
             >
               <div className={index % 2 === 1 ? "lg:col-start-2" : ""}>
-                <img
-                  src={story.image || "/placeholder.svg"}
-                  alt={story.client}
-                  className="rounded-3xl shadow-2xl w-full h-80 object-cover"
-                />
+                <div className="relative h-80 rounded-3xl overflow-hidden shadow-2xl">
+                  <Image
+                    src={story.image}
+                    alt={story.client}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                  />
+                </div>
               </div>
 
               <div className={index % 2 === 1 ? "lg:col-start-1" : ""}>
                 <div className="bg-[#0F2A26] rounded-3xl p-8 border border-white/10">
                   <div className="flex items-center mb-6">
-                    <h3 className="text-3xl font-nohemi font-bold text-white mr-4">{story.client}</h3>
-                    <span className="bg-[#4A9B8E] text-[#1A3A35] px-3 py-1 rounded-full text-sm font-nohemi font-semibold">
+                    <h3 className="text-3xl font-bold text-white mr-4">{story.client}</h3>
+                    <span className="bg-[#4A9B8E] text-[#1A3A35] px-3 py-1 rounded-full text-sm font-semibold">
                       {story.industry}
                     </span>
                   </div>
 
                   <div className="mb-6">
-                    <div className="text-2xl font-nohemi font-bold text-[#F5D63D] mb-4">{story.result}</div>
+                    <div className="text-2xl font-bold text-[#F5D63D] mb-4">{story.result}</div>
                   </div>
 
                   <div className="mb-6">
-                    <p className="text-gray-300 font-nohemi leading-relaxed">{story.detailedDescription}</p>
+                    <p className="text-gray-300 leading-relaxed">{story.detailedDescription}</p>
                   </div>
 
                   <div className="mb-6">
-                    <h4 className="text-lg font-nohemi font-semibold text-[#4A9B8E] mb-2">Défi</h4>
-                    <p className="text-gray-300 font-nohemi">{story.challenge}</p>
+                    <h4 className="text-lg font-semibold text-[#4A9B8E] mb-2">Défi</h4>
+                    <p className="text-gray-300">{story.challenge}</p>
                   </div>
 
                   <div className="mb-6">
-                    <h4 className="text-lg font-nohemi font-semibold text-[#4A9B8E] mb-2">Solution</h4>
-                    <p className="text-gray-300 font-nohemi">{story.solution}</p>
+                    <h4 className="text-lg font-semibold text-[#4A9B8E] mb-2">Solution</h4>
+                    <p className="text-gray-300">{story.solution}</p>
                   </div>
 
                   <div className="mb-6">
-                    <h4 className="text-lg font-nohemi font-semibold text-[#4A9B8E] mb-4">Résultats Clés</h4>
+                    <h4 className="text-lg font-semibold text-[#4A9B8E] mb-4">Résultats Clés</h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                       {story.keyMetrics &&
                         story.keyMetrics.map((metric, idx) => (
                           <div key={idx} className="bg-[#1A3A35] rounded-xl p-4">
-                            <div className="text-xl font-nohemi font-bold text-[#F5D63D] mb-1">{metric.value}</div>
-                            <div className="text-sm text-gray-300 font-nohemi">{metric.label}</div>
-                            <div className="text-xs text-gray-400 font-nohemi">{metric.period}</div>
+                            <div className="text-xl font-bold text-[#F5D63D] mb-1">{metric.value}</div>
+                            <div className="text-sm text-gray-300">{metric.label}</div>
+                            <div className="text-xs text-gray-400">{metric.period}</div>
                           </div>
                         ))}
                     </div>
@@ -240,16 +249,16 @@ export default function SuccessStoriesPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                       {story.results.map((result, idx) => (
                         <div key={idx} className="text-center bg-[#1A3A35] rounded-xl p-4">
-                          <div className="text-2xl font-nohemi font-bold text-[#F5D63D] mb-1">{result.value}</div>
-                          <div className="text-sm text-gray-300 font-nohemi">{result.metric}</div>
+                          <div className="text-2xl font-bold text-[#F5D63D] mb-1">{result.value}</div>
+                          <div className="text-sm text-gray-300">{result.metric}</div>
                         </div>
                       ))}
                     </div>
                   </div>
 
                   <div className="border-t border-white/10 pt-6">
-                    <blockquote className="text-gray-300 font-nohemi italic mb-4">"{story.testimonial}"</blockquote>
-                    <cite className="text-[#4A9B8E] font-nohemi font-semibold">— {story.author}</cite>
+                    <blockquote className="text-gray-300 italic mb-4">"{story.testimonial}"</blockquote>
+                    <cite className="text-[#4A9B8E] font-semibold">— {story.author}</cite>
                   </div>
                 </div>
               </div>
@@ -261,12 +270,12 @@ export default function SuccessStoriesPage() {
       {/* CTA Section */}
       <section className="py-24 px-6 lg:px-12 bg-[#0F2A26]">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl md:text-5xl font-nohemi font-bold text-white mb-6">
+          <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">
             {t("successStories.cta.title")}
           </h2>
-          <p className="text-xl text-gray-300 mb-8 font-nohemi">{t("successStories.cta.description")}</p>
+          <p className="text-xl text-gray-300 mb-8">{t("successStories.cta.description")}</p>
           <button className="bg-[#F5D63D] hover:bg-[#E8B931] text-[#1A3A35] px-10 py-4 rounded-full font-bold text-lg transition-all duration-300 transform hover:scale-105 hover:-translate-y-1 shadow-lg hover:shadow-xl">
-            Commencer mon projet
+            {t("successStories.cta.button") || "Commencer mon projet"}
           </button>
         </div>
       </section>

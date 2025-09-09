@@ -16,64 +16,64 @@ import {
 import FeatureCards from "./FeatureCards"
 import LogosCarousel from "./LogosCarousel"
 import Footer from "./footer"
+import { useTranslation } from "../hooks/useTranslation"
 
 export default function HeroSection() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const { t } = useTranslation()
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen)
   }
 
   const navItems = [
-    { name: "Services", link: "/services" },
-    { name: "Success Stories", link: "/success-stories" },
-    { name: "Blog", link: "/blog" },
-    { name: "Ressources", link: "/ressources" },
-    { name: "À propos", link: "/about" },
+    { name: t("nav.services"), link: "/services" },
+    { name: t("nav.successStories"), link: "/success-stories" },
+    { name: t("nav.blog"), link: "/blog" },
+    { name: t("nav.resources"), link: "/ressources" },
+    { name: t("nav.about"), link: "/about" },
   ]
 
-  // Données du tableau de comparaison
+  // Données du tableau de comparaison avec traductions
   const comparisonData = [
     {
-      category: "The Slogan Hub",
-      description:
-        "Travaillez avec les meilleurs talents créatifs français, recrutés parmi les meilleures marques et agences.",
+      category: t("comparison.categories.theSloganHub"),
+      description: t("comparison.categories.theSloganHubDesc"),
       icon: null,
       isHighlighted: true,
       values: [true, true, true, true, true],
     },
     {
-      category: "Équipe interne",
-      description:
-        "Les équipes internes n'ont pas toujours les compétences ou la bande passante pour gérer chaque besoin.",
+      category: t("comparison.categories.internalTeam"),
+      description: t("comparison.categories.internalTeamDesc"),
       icon: Users,
       isHighlighted: false,
       values: [false, false, true, true, false],
     },
     {
-      category: "Agences de Marketing",
-      description: "Travailler avec de grandes agences peut être lent, coûteux et manque de flexibilité.",
+      category: t("comparison.categories.agencies"),
+      description: t("comparison.categories.agenciesDesc"),
       icon: Rocket,
       isHighlighted: false,
       values: [false, false, true, true, false],
     },
     {
-      category: "Freelancers",
-      description: "Peuvent manquer de fiabilité et être difficiles à scaler, menant à une qualité inégale.",
+      category: t("comparison.categories.freelancers"),
+      description: t("comparison.categories.freelancersDesc"),
       icon: Clock,
       isHighlighted: false,
       values: [false, false, true, true, true],
     },
     {
-      category: "Outils IA",
-      description: "Fonctionnent pour des tâches simples et répétitives, mais avec des améliorations limitées.",
+      category: t("comparison.categories.aiTools"),
+      description: t("comparison.categories.aiToolsDesc"),
       icon: Briefcase,
       isHighlighted: false,
       values: [false, false, true, true, false],
     },
   ]
 
-  const columnHeaders = ["Speed", "Quality", "Flexibility", "Expertise", "Scale"]
+  const columnHeaders = t("comparison.headers")
 
   return (
     <div className="min-h-screen bg-[#1A3A35] text-white">
@@ -83,11 +83,8 @@ export default function HeroSection() {
           <NavbarLogo />
           <NavItems items={navItems} onItemClick={() => {}} />
           <div className="flex items-center space-x-4">
-            <NavbarButton variant="secondary" className="font-bold">
-              Se connecter
-            </NavbarButton>
             <NavbarButton variant="primary" className="font-bold">
-              Prendre un rendez-vous
+              {t("nav.bookCall")}
             </NavbarButton>
           </div>
         </NavBody>
@@ -110,11 +107,8 @@ export default function HeroSection() {
               </a>
             ))}
             <div className="w-full pt-4 space-y-3 border-t border-white/20">
-              <NavbarButton variant="secondary" className="w-full font-bold" onClick={() => setIsMenuOpen(false)}>
-                Se connecter
-              </NavbarButton>
               <NavbarButton variant="primary" className="w-full font-bold" onClick={() => setIsMenuOpen(false)}>
-                Prendre un rendez-vous
+                {t("nav.bookCall")}
               </NavbarButton>
             </div>
           </MobileNavMenu>
@@ -125,30 +119,29 @@ export default function HeroSection() {
       <div className="flex items-center justify-center min-h-screen px-6 pt-20 relative">
         <div className="max-w-5xl mx-auto text-center space-y-8">
           <h1 className="font-black text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl leading-tight tracking-tight">
-            <span className="text-white font-bold">Une seule agence. </span>
+            <span className="text-white font-bold">{t("hero.title")} </span>
             <br />
             <span className="text-[#4A9B8E] font-semibold text-3xl sm:text-6xl md:text-5xl lg:text-7xl xl:text-8xl">
-              Tous vos besoins.
+              {t("hero.subtitle")}
             </span>
             <sup className="text-base md:text-lg lg:text-xl font-normal">™</sup>
           </h1>
 
           <div className="max-w-3xl mx-auto">
             <p className="text-sm sm:text-base md:text-lg text-gray-300 leading-relaxed font-normal">
-              Nous avons réuni le marketing, le design et le développement sous un même toit pour une seule raison :
-              livrer les résultats que votre entreprise mérite.
+              {t("hero.description")}
             </p>
           </div>
 
           <div className="pt-8">
             <button className="bg-[#F5D63D] hover:bg-[#E8B931] text-black font-bold text-base md:text-lg px-8 md:px-10 py-3 md:py-4 h-auto rounded-full transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 hover:-translate-y-1 focus:ring-4 focus:ring-[#F5D63D]/50">
-              Commencer la conversation
+              {t("hero.cta")}
             </button>
           </div>
 
           <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2">
             <p className="text-xs md:text-sm text-gray-400 font-medium text-center">
-              Trusted by 100+ forward-thinking companies
+              {t("hero.trustedBy")}
             </p>
           </div>
         </div>
@@ -165,10 +158,9 @@ export default function HeroSection() {
         <div className="max-w-7xl mx-auto">
           {/* Header */}
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">Pourquoi choisir The Slogan Hub ?</h2>
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">{t("comparison.title")}</h2>
             <p className="text-gray-300 text-lg md:text-xl max-w-4xl mx-auto">
-              Comparez les différentes approches créatives et découvrez pourquoi The Slogan Hub est la solution optimale
-              pour vos besoins.
+              {t("comparison.description")}
             </p>
           </div>
 
@@ -210,7 +202,7 @@ export default function HeroSection() {
                             row.isHighlighted ? "text-[#1A3A35]" : "text-white"
                           }`}
                         >
-                          {row.category === "The Slogan Hub" ? (
+                          {row.category === "The Slogan Hub" || row.category.includes("Slogan") ? (
                             <span className="inline-block flex-shrink-0">
                               <img src="/logow.webp" alt="The Slogan Hub Logo" className="w-24 h-24 object-contain" />
                             </span>
@@ -284,7 +276,7 @@ export default function HeroSection() {
           {/* CTA Section */}
           <div className="text-center mt-16">
             <button className="bg-[#F5D63D] hover:bg-[#E8B931] text-[#1A3A35] px-10 py-4 rounded-full font-bold text-lg transition-all duration-300 transform hover:scale-105 hover:-translate-y-1 shadow-lg hover:shadow-xl">
-              Commencer la conversation
+              {t("comparison.cta")}
             </button>
           </div>
         </div>

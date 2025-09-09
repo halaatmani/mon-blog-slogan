@@ -19,7 +19,20 @@ export const LanguageProvider = ({ children }) => {
     setLanguage((prev) => (prev === "fr" ? "en" : "fr"))
   }
 
+  const changeLanguage = (lang) => {
+    setLanguage(lang)
+  }
+
+  const value = {
+    language,
+    setLanguage,
+    toggleLanguage,
+    changeLanguage
+  }
+
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, toggleLanguage }}>{children}</LanguageContext.Provider>
+    <LanguageContext.Provider value={value}>
+      {children}
+    </LanguageContext.Provider>
   )
 }

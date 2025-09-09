@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import Image from "next/image"
 import {
   Navbar,
   NavBody,
@@ -13,6 +14,7 @@ import {
   NavbarButton,
 } from "../../components/NavBar"
 import Footer from "../../components/footer"
+import LogosCarousel from "../../components/LogosCarousel"
 import { Target, Zap, Shield } from "lucide-react"
 import { useTranslation } from "../../hooks/useTranslation"
 
@@ -49,22 +51,21 @@ export default function AboutPage() {
   const team = [
     {
       name: "Marie Dubois",
-      role: "CEO & Fondatrice",
-      image: "/placeholder.svg?height=128&width=128&text=Marie+Dubois",
-      description:
-        "Après 10 ans à voir des stratégies brillantes échouer à cause d'une mauvaise exécution technique, j'ai fondé The Slogan Hub avec une seule idée en tête : construire l'agence que j'aurais rêvé d'engager.",
+      role: t("about.team.roles.ceo"),
+      image: "/female-developer.png",
+      description: t("about.team.descriptions.marie"),
     },
     {
       name: "Thomas Martin",
-      role: "Directeur Créatif",
-      image: "/placeholder.svg?height=128&width=128&text=Thomas+Martin",
-      description: "Expert en design et branding avec plus de 12 ans d'expérience dans les plus grandes agences.",
+      role: t("about.team.roles.creative"),
+      image: "/creative-director-man.png",
+      description: t("about.team.descriptions.thomas"),
     },
     {
       name: "Sophie Laurent",
-      role: "Lead Developer",
-      image: "/placeholder.svg?height=128&width=128&text=Sophie+Laurent",
-      description: "Développeuse full-stack passionnée par les technologies modernes et la performance.",
+      role: t("about.team.roles.developer"),
+      image: "/modern-office-team.png",
+      description: t("about.team.descriptions.sophie"),
     },
   ]
 
@@ -76,8 +77,7 @@ export default function AboutPage() {
           <NavbarLogo />
           <NavItems items={navItems} onItemClick={() => {}} />
           <div className="flex items-center space-x-4">
-            <NavbarButton variant="secondary">Se connecter</NavbarButton>
-            <NavbarButton variant="primary">Prendre un rendez-vous</NavbarButton>
+            <NavbarButton variant="primary">{t("nav.bookCall")}</NavbarButton>
           </div>
         </NavBody>
 
@@ -92,12 +92,17 @@ export default function AboutPage() {
               <a
                 key={index}
                 href={item.link}
-                className="block w-full px-4 py-3 text-gray-300 hover:text-white text-base font-medium font-nohemi transition-colors hover:bg-white/10 rounded-2xl text-center"
+                className="block w-full px-4 py-3 text-gray-300 hover:text-white text-base font-medium transition-colors hover:bg-white/10 rounded-2xl text-center"
                 onClick={() => setIsMenuOpen(false)}
               >
                 {item.name}
               </a>
             ))}
+            <div className="w-full pt-4 space-y-3 border-t border-white/20">
+              <NavbarButton variant="primary" className="w-full font-bold" onClick={() => setIsMenuOpen(false)}>
+                {t("nav.bookCall")}
+              </NavbarButton>
+            </div>
           </MobileNavMenu>
         </MobileNav>
       </Navbar>
@@ -107,7 +112,7 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h1 className="text-4xl md:text-6xl font-nohemi font-black text-white mb-6 leading-tight">
+              <h1 className="text-4xl md:text-6xl font-black text-white mb-6 leading-tight">
                 {t("about.hero.title").includes("agence") ? (
                   <>
                     Nous ne sommes pas juste une autre <span className="text-[#4A9B8E]">agence</span>.
@@ -122,24 +127,32 @@ export default function AboutPage() {
                   </>
                 )}
               </h1>
-              <p className="text-xl text-gray-300 mb-8 font-nohemi leading-relaxed">{t("about.hero.description")}</p>
+              <p className="text-xl text-gray-300 mb-8 leading-relaxed">{t("about.hero.description")}</p>
               <div className="grid grid-cols-2 gap-8">
                 <div>
-                  <div className="text-3xl font-nohemi font-bold text-[#4A9B8E] mb-2">100+</div>
-                  <div className="text-gray-300 font-nohemi">Projets réalisés</div>
+                  <div className="text-3xl font-bold text-[#4A9B8E] mb-2">100+</div>
+                  <div className="text-gray-300">{t("about.stats.projects")}</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-nohemi font-bold text-[#4A9B8E] mb-2">5 ans</div>
-                  <div className="text-gray-300 font-nohemi">D'expérience</div>
+                  <div className="text-3xl font-bold text-[#4A9B8E] mb-2">5+</div>
+                  <div className="text-gray-300">{t("about.stats.experience")}</div>
                 </div>
               </div>
             </div>
             <div className="relative">
-              <img
-                src="/placeholder.svg?height=400&width=600&text=Notre+Equipe"
-                alt="Notre équipe"
-                className="rounded-3xl shadow-2xl"
-              />
+              <div className="relative w-full h-[400px] lg:h-[500px]">
+                <Image
+                  src="/modern-office-team.png"
+                  alt={t("about.hero.imageAlt") || "Équipe moderne au bureau"}
+                  fill
+                  className="rounded-3xl shadow-2xl object-cover"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  priority
+                />
+              </div>
+              {/* Overlay décoratif optionnel */}
+              <div className="absolute -top-4 -right-4 w-20 h-20 bg-[#F5D63D] rounded-full opacity-20 blur-xl"></div>
+              <div className="absolute -bottom-4 -left-4 w-16 h-16 bg-[#4A9B8E] rounded-full opacity-30 blur-lg"></div>
             </div>
           </div>
         </div>
@@ -149,10 +162,10 @@ export default function AboutPage() {
       <section className="py-24 px-6 lg:px-12 bg-[#0F2A26]">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-nohemi font-bold text-white mb-6">{t("about.mission.title")}</h2>
+            <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">{t("about.mission.title")}</h2>
           </div>
           <div className="max-w-4xl mx-auto">
-            <p className="text-xl text-gray-300 leading-relaxed font-nohemi text-center">
+            <p className="text-xl text-gray-300 leading-relaxed text-center">
               {t("about.mission.description")}
             </p>
           </div>
@@ -163,55 +176,32 @@ export default function AboutPage() {
       <section className="py-24 px-6 lg:px-12">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-nohemi font-bold text-white mb-6">{t("about.approach.title")}</h2>
-            <p className="text-xl text-gray-300 max-w-4xl mx-auto font-nohemi">{t("about.approach.description")}</p>
+            <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">{t("about.approach.title")}</h2>
+            <p className="text-xl text-gray-300 max-w-4xl mx-auto">{t("about.approach.description")}</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {principles.map((principle, index) => (
-              <div key={index} className="bg-[#0F2A26] rounded-3xl p-8 border border-white/10 text-center group">
+              <div key={index} className="bg-[#0F2A26] rounded-3xl p-8 border border-white/10 text-center group hover:border-[#4A9B8E]/30 transition-all duration-300">
                 <div className="w-20 h-20 bg-[#4A9B8E] rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
                   <principle.icon className="w-10 h-10 text-[#1A3A35]" />
                 </div>
-                <h3 className="text-xl font-nohemi font-bold text-white mb-4">{principle.title}</h3>
-                <p className="text-gray-300 font-nohemi leading-relaxed">{principle.description}</p>
+                <h3 className="text-xl font-bold text-white mb-4">{principle.title}</h3>
+                <p className="text-gray-300 leading-relaxed">{principle.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Partners Section */}
-      <section className="py-24 px-6 lg:px-12 bg-[#0F2A26]">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-nohemi font-bold text-white mb-6">{t("about.partners.title")}</h2>
-            <p className="text-xl text-gray-300 max-w-3xl mx-auto font-nohemi">{t("about.partners.description")}</p>
-          </div>
-
-          {/* Partner Logos Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 items-center justify-items-center opacity-60">
-            <div className="bg-white/10 rounded-2xl p-6 w-full h-24 flex items-center justify-center">
-              <span className="text-white font-nohemi font-bold">AgriEdge</span>
-            </div>
-            <div className="bg-white/10 rounded-2xl p-6 w-full h-24 flex items-center justify-center">
-              <span className="text-white font-nohemi font-bold">PBXCOM</span>
-            </div>
-            <div className="bg-white/10 rounded-2xl p-6 w-full h-24 flex items-center justify-center">
-              <span className="text-white font-nohemi font-bold">Global Safety</span>
-            </div>
-            <div className="bg-white/10 rounded-2xl p-6 w-full h-24 flex items-center justify-center">
-              <span className="text-white font-nohemi font-bold">TechStart</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Carrousel de logos intégré */}
+      <LogosCarousel />
 
       {/* Team Section */}
       <section className="py-24 px-6 lg:px-12">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-nohemi font-bold text-white mb-6">{t("about.team.title")}</h2>
+            <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">{t("about.team.title")}</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -220,14 +210,18 @@ export default function AboutPage() {
                 key={index}
                 className="bg-[#0F2A26] rounded-3xl p-8 border border-white/10 text-center group hover:border-[#4A9B8E]/30 transition-all duration-300"
               >
-                <img
-                  src={member.image || "/placeholder.svg"}
-                  alt={member.name}
-                  className="w-32 h-32 rounded-full mx-auto mb-6 object-cover"
-                />
-                <h3 className="text-xl font-nohemi font-bold text-white mb-2">{member.name}</h3>
-                <div className="text-[#4A9B8E] font-nohemi font-semibold mb-4">{member.role}</div>
-                <p className="text-gray-300 font-nohemi leading-relaxed italic">"{member.description}"</p>
+                <div className="relative w-32 h-32 mx-auto mb-6 overflow-hidden rounded-full">
+                  <Image
+                    src={member.image}
+                    alt={member.name}
+                    fill
+                    className="object-cover object-center"
+                    sizes="128px"
+                  />
+                </div>
+                <h3 className="text-xl font-bold text-white mb-2">{member.name}</h3>
+                <div className="text-[#4A9B8E] font-semibold mb-4">{member.role}</div>
+                <p className="text-gray-300 leading-relaxed italic">"{member.description}"</p>
               </div>
             ))}
           </div>
@@ -237,11 +231,10 @@ export default function AboutPage() {
       {/* CTA Section */}
       <section className="py-24 px-6 lg:px-12 bg-[#0F2A26]">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl md:text-5xl font-nohemi font-bold text-white mb-6">{t("about.cta.title")}</h2>
-          <p className="text-xl text-gray-300 mb-8 font-nohemi">{t("about.cta.description")}</p>
-          {/* Updated CTA Button */}
+          <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">{t("about.cta.title")}</h2>
+          <p className="text-xl text-gray-300 mb-8">{t("about.cta.description")}</p>
           <button className="bg-[#F5D63D] hover:bg-[#E8B931] text-[#1A3A35] px-10 py-4 rounded-full font-bold text-lg transition-all duration-300 transform hover:scale-105 hover:-translate-y-1 shadow-lg hover:shadow-xl">
-            Commencer la conversation
+            {t("about.cta.button")}
           </button>
         </div>
       </section>

@@ -75,8 +75,8 @@ export default function ServicesPage() {
           <NavbarLogo />
           <NavItems items={navItems} onItemClick={() => {}} />
           <div className="flex items-center space-x-4">
-            <NavbarButton variant="secondary">Se connecter</NavbarButton>
-            <NavbarButton variant="primary">Prendre un rendez-vous</NavbarButton>
+            <NavbarButton variant="secondary">{t("nav.login")}</NavbarButton>
+            <NavbarButton variant="primary">{t("nav.bookCall")}</NavbarButton>
           </div>
         </NavBody>
 
@@ -148,56 +148,61 @@ export default function ServicesPage() {
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-1 gap-12">
             {services.map((service, index) => (
-              <div
-                key={index}
-                className="bg-[#0F2A26] rounded-3xl p-8 lg:p-12 border border-white/10 hover:border-[#4A9B8E]/30 transition-all duration-300 group"
-              >
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-                  {/* Left Column - Content */}
-                  <div>
-                    <div className="flex items-center mb-6">
-                      <div className="w-16 h-16 bg-[#4A9B8E] rounded-2xl flex items-center justify-center mr-4">
-                        <service.icon className="w-8 h-8 text-[#1A3A35]" />
-                      </div>
-                      <h3 className="text-2xl lg:text-3xl font-nohemi font-bold text-white">{service.title}</h3>
-                    </div>
-
-                    <p className="text-gray-300 mb-8 font-nohemi leading-relaxed text-lg">{service.description}</p>
-
-                    {/* Results Metrics */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-                      {service.results.map((result, idx) => (
-                        <div key={idx} className="bg-[#1A3A35] rounded-2xl p-4 text-center">
-                          <div className="text-2xl lg:text-3xl font-nohemi font-bold text-[#F5D63D] mb-2">
-                            {result.metric}
-                          </div>
-                          <div className="text-sm text-gray-300 font-nohemi">{result.description}</div>
+              <div key={index}>
+                <div className="bg-[#0F2A26] rounded-3xl p-8 lg:p-12 border border-white/10 hover:border-[#4A9B8E]/30 transition-all duration-300 group">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                    {/* Left Column - Content */}
+                    <div>
+                      <div className="flex items-center mb-6">
+                        <div className="w-16 h-16 bg-[#4A9B8E] rounded-2xl flex items-center justify-center mr-4">
+                          <service.icon className="w-8 h-8 text-[#1A3A35]" />
                         </div>
-                      ))}
+                        <h3 className="text-2xl lg:text-3xl font-nohemi font-bold text-white">{service.title}</h3>
+                      </div>
+
+                      <p className="text-gray-300 mb-8 font-nohemi leading-relaxed text-lg">{service.description}</p>
+
+                      {/* Results Metrics */}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                        {service.results.map((result, idx) => (
+                          <div key={idx} className="bg-[#1A3A35] rounded-2xl p-4 text-center">
+                            <div className="text-2xl lg:text-3xl font-nohemi font-bold text-[#F5D63D] mb-2">
+                              {result.metric}
+                            </div>
+                            <div className="text-sm text-gray-300 font-nohemi">{result.description}</div>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Prix aligné à gauche */}
+                      <div className="text-left">
+                        <span className="text-[#4A9B8E] font-bold text-xl">{service.price}</span>
+                      </div>
                     </div>
 
-                    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                      <span className="text-[#4A9B8E] font-bold text-xl">{service.price}</span>
-                      <button className="bg-[#F5D63D] hover:bg-[#E8B931] text-[#1A3A35] px-6 py-3 rounded-xl font-bold transition-all duration-200 transform hover:scale-105 flex items-center">
+                    {/* Right Column - Features + Button */}
+                    <div className="space-y-6">
+                      {/* Features Container */}
+                      <div className="bg-[#1A3A35] rounded-2xl p-6">
+                        <h4 className="text-lg font-bold text-white mb-6">
+                          {t("services.hero.title").includes("dépense") ? "Services détaillés :" : "Detailed services:"}
+                        </h4>
+                        <ul className="space-y-4">
+                          {service.features.map((feature, idx) => (
+                            <li key={idx} className="flex items-center text-gray-300">
+                              <CheckCircle className="w-5 h-5 text-[#4A9B8E] mr-3 flex-shrink-0" />
+                              <span className="font-nohemi">{feature}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {/* Bouton jaune avec la même largeur que le container au-dessus */}
+                      <button className="w-full bg-[#F5D63D] hover:bg-[#E8B931] text-[#1A3A35] px-8 py-4 rounded-xl font-bold text-lg transition-all duration-200 transform hover:scale-105 flex items-center justify-center shadow-lg hover:shadow-xl">
                         {service.buttonText}
-                        <ArrowRight className="w-4 h-4 ml-2" />
+                        <ArrowRight className="w-5 h-5 ml-2" />
                       </button>
                     </div>
-                  </div>
-
-                  {/* Right Column - Features */}
-                  <div className="bg-[#1A3A35] rounded-2xl p-6">
-                    <h4 className="text-lg font-bold text-white mb-6">
-                      {t("services.hero.title").includes("dépense") ? "Services détaillés :" : "Detailed services:"}
-                    </h4>
-                    <ul className="space-y-4">
-                      {service.features.map((feature, idx) => (
-                        <li key={idx} className="flex items-center text-gray-300">
-                          <CheckCircle className="w-5 h-5 text-[#4A9B8E] mr-3 flex-shrink-0" />
-                          <span className="font-nohemi">{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
                   </div>
                 </div>
               </div>

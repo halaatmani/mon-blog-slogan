@@ -1,30 +1,30 @@
 "use client"
 
 import Image from "next/image"
+import { useTranslation } from "../hooks/useTranslation"
 
 export default function FeatureCards() {
+  const { t } = useTranslation()
+
   const services = [
     {
       id: 1,
-      title: "Stratégie & Marketing Digital",
-      description:
-        "Nous transformons les données en stratégies et les clics en clients grâce à la création de contenu, la publicité et la gestion de vos réseaux sociaux.",
+      title: t("features.marketing.title"),
+      description: t("features.marketing.description"),
       image: "/card1.png",
       bgColor: "bg-gradient-to-br from-emerald-50 to-green-100",
     },
     {
       id: 2,
-      title: "Développement Web & Mobile",
-      description:
-        "Nous créons des expériences digitales rapides, sécurisées et intuitives qui offrent une navigation fluide et maximisent vos conversions.",
+      title: t("features.development.title"),
+      description: t("features.development.description"),
       image: "/card2.png",
       bgColor: "bg-gradient-to-br from-emerald-50 to-green-100",
     },
     {
       id: 3,
-      title: "Branding & Identité Visuelle",
-      description:
-        "Dans un marché saturé, une marque forte est un avantage concurrentiel. Nous bâtissons une identité mémorable qui inspire confiance, communique vos valeurs et vous démarque.",
+      title: t("features.branding.title"),
+      description: t("features.branding.description"),
       image: "/card3.png",
       bgColor: "bg-gradient-to-br from-emerald-50 to-green-100",
     },
@@ -37,42 +37,42 @@ export default function FeatureCards() {
           {services.map((service) => (
             <div
               key={service.id}
-              className={`group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all duration-[2000ms] transform hover:-translate-y-2 ${service.bgColor} w-full flex flex-col h-[713px] group-hover:min-h-[713px] group-hover:h-auto`}
+              className={`group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 ${service.bgColor} w-full flex flex-col h-[580px] group-hover:min-h-[580px] group-hover:h-auto`}
             >
               {/* Image Container */}
-              <div className="relative overflow-hidden rounded-t-xl transition-all duration-[2000ms] h-[600px] group-hover:h-[500px]">
+              <div className="relative overflow-hidden rounded-t-xl transition-all duration-500 h-[450px] group-hover:h-[350px]">
                 <Image
                   src={service.image || "/placeholder.svg"}
                   alt={service.title}
                   fill
-                  className="object-cover transition-transform duration-[2000ms] group-hover:scale-105"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
               </div>
 
-              {/* Content Container - Espace vert */}
-              <div className="relative px-6 pt-2 pb-6 flex flex-col justify-start group-hover:justify-start transition-all duration-[2000ms] h-[113px] group-hover:h-auto group-hover:flex-1">
-                {/* Title - Presque en haut de l'espace vert */}
+              {/* Content Container */}
+              <div className="relative px-6 pt-4 pb-6 flex flex-col justify-start group-hover:justify-start transition-all duration-700 h-[130px] group-hover:h-auto group-hover:flex-1">
+                {/* Title - Animation légèrement plus lente */}
                 <div className="flex-1">
-                  <h3 className="text-xl font-bold text-[#1A3A35] leading-tight mb-4 text-center transition-all duration-[2000ms]">
+                  <h3 className="text-3xl font-bold text-[#1A3A35] leading-tight mb-4 text-left transition-all duration-500">
                     {service.title}
                   </h3>
 
-                  {/* Description */}
-                  <div className="overflow-hidden transition-all duration-[2000ms] max-h-0 group-hover:max-h-none">
-                    <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-[2000ms]">
+                  {/* Description - Animation légèrement plus lente */}
+                  <div className="overflow-hidden transition-all duration-600 max-h-0 group-hover:max-h-none">
+                    <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-600 delay-200">
                       <p className="text-gray-700 text-sm leading-relaxed mb-8">{service.description}</p>
                     </div>
                   </div>
                 </div>
 
-                {/* Bottom section - Fixed at bottom */}
-                <div className="flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity duration-[500ms] mt-auto pt-4">
-                  <span className="text-xs text-gray-600 uppercase tracking-wide">Learn more</span>
-                  <div className="w-10 h-10 rounded-full bg-[#1A3A35] flex items-center justify-center flex-shrink-0">
+                {/* Bottom section - Animation flèche légèrement plus lente */}
+                <div className="flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-250 mt-auto pt-4">
+                  <span className="text-xs text-gray-600 uppercase tracking-wide">{t("features.learnMore")}</span>
+                  <div className="w-10 h-10 rounded-full bg-[#1A3A35] flex items-center justify-center flex-shrink-0 transition-transform duration-500 group-hover:scale-110">
                     <svg
-                      className="w-5 h-5 text-white"
+                      className="w-5 h-5 text-white transition-transform duration-500 group-hover:translate-x-1"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -85,7 +85,7 @@ export default function FeatureCards() {
               </div>
 
               {/* Decorative elements */}
-              <div className="absolute top-4 right-4 w-12 h-12 rounded-full bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-[230ms]" />
+              <div className="absolute top-4 right-4 w-12 h-12 rounded-full bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </div>
           ))}
         </div>
